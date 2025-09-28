@@ -1,2 +1,9 @@
-__pycache__
-*~
+# Python/pytest
+__pycache__/
+.pytest_cache/
+
+.venv/
+*.spec
+dist/
+build/
+
