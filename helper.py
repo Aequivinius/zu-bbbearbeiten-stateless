@@ -32,3 +32,24 @@ def add(title: str, date_str: str) -> None:
 
 def toggle(index: int) -> None:
     items[index].isCompleted = not items[index].isCompleted
+
+# helper.py
+import io, csv
+import datetime as _dt
+
+def get_csv() -> str:
+    """
+    Liefert die Items als CSV-String mit Header:
+    title,date,isCompleted
+    Datum im ISO-Format (YYYY-MM-DD), Bool als "true"/"false".
+    """
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(["title", "date", "isCompleted"])
+    for it in items:
+        date_str = ""
+        if isinstance(it.date, (_dt.date, _dt.datetime)):
+            # bei datetime -> nur Datumsteil verwenden
+            date_str = (it.date.date() if isinstance(it.date, _dt.datetime) else it.date).isoformat()
+        writer.writerow([it.title, date_str, "true" if it.isCompleted else "false"])
+    return buf.getvalue()
