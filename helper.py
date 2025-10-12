@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 import datetime
+import csv
+from io import StringIO
 
 items = []
 
@@ -18,12 +20,12 @@ def oneWeekFromToday():
 
 
 def add(text, date=None):
-    text = text.replace('b', 'bbb').replace('B', 'Bbb')
+    text = text.replace("b", "bbb").replace("B", "Bbb")
 
     if date is None:
         date = oneWeekFromToday()
     else:
-        date = datetime.datetime.strptime(date, '%Y-%m-%d')
+        date = datetime.datetime.strptime(date, "%Y-%m-%d")
     items.append(Item(text, date))
 
 
@@ -37,3 +39,12 @@ def get(index):
 
 def update(index):
     items[index].isCompleted = not items[index].isCompleted
+
+
+def get_csv(data):
+    output = StringIO()
+    if data:
+        writer = csv.DictWriter(output, fieldnames=data[0].keys())
+        writer.writeheader()
+        writer.writerows(data)
+    return output.getvalue()
